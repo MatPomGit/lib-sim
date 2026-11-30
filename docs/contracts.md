@@ -1,3 +1,5 @@
 # API
 
 `Scenario(name, seed, dt_s, steps, challenge, adaptation, noise)` jest niemutowalna. Czas w sekundach, seed całkowity, steps 2–10000, parametry bezwymiarowe [0,1]. Niepoprawne wejście: ValueError. `simulate(scenario)` zwraca nazwę, parametry i tablice x/y o długości steps+1. `demo()` opakowuje dwie ścieżki w JSON z schema_version=1, synthetic=true, model, title, x_label, y_label, traces. Stan modelu jest lokalny; ponowne wywołanie resetuje RNG i stan. Zależność od czasu i adaptacji jest ilustracyjna. Nie stanowi miary człowieka. Wyniki nie wymagają Pythona do odczytu. Zmiany niezgodne wymagają migracji.
+
+`lib_sim.interactive.browser_inputs()` zwraca referencyjną siatkę czasu 0–80 s (0.5 s) i deterministyczny wektor szumu z seed 42. `render_demo()` wymaga opcjonalnie lokalnego lib-plot >=0.2.0; zwraca autonomiczny HTML z regulacją trzech parametrów [0,1]. Nie przelicza dowolnej konfiguracji Scenario: czas, liczba próbek i seed są stałe. Test zgodności Python/JavaScript na referencyjnej siatce z tolerancją 1e-12; brak Node oznacza SKIPPED. Model ilustracyjny.

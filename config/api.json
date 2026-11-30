@@ -1,15 +1,18 @@
 {
   "schema_version": 1,
   "name": "lib_sim",
-  "api_version": "0.1.0",
+  "api_version": "0.2.0",
   "stability": "experimental",
   "public_entrypoints": [
     "lib_sim.Scenario",
     "lib_sim.simulate",
-    "lib_sim.demo"
+    "lib_sim.demo",
+    "lib_sim.interactive.browser_inputs",
+    "lib_sim.interactive.render_demo"
   ],
   "serialization_contracts": [
-    "synthetic demonstration JSON schema_version 1"
+    "synthetic demonstration JSON schema_version 1",
+    "fixed recovery grid and shared seeded noise vector"
   ],
   "breaking_change_policy": "major_version_with_migration_guide",
   "deprecation_policy": "documented_before_removal",
