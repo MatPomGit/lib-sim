@@ -1,5 +1,3 @@
-# Stabilność API, interfejsy i migracje
+# API
 
-Zdefiniuj publiczny API, nazwy symboli, typy, wyjątki, jednostki, semantykę wejść/wyjść i wersję schematu.
-Dla semantycznie niezgodnej zmiany: nowy MAJOR, udokumentowana migracja i testy kompatybilności odbiorców.
-`config/api.json` jest rejestrem planu; nie oznacza, że biblioteka udostępnia już API.
+`Scenario(name, seed, dt_s, steps, challenge, adaptation, noise)` jest niemutowalna. Czas w sekundach, seed całkowity, steps 2–10000, parametry bezwymiarowe [0,1]. Niepoprawne wejście: ValueError. `simulate(scenario)` zwraca nazwę, parametry i tablice x/y o długości steps+1. `demo()` opakowuje dwie ścieżki w JSON z schema_version=1, synthetic=true, model, title, x_label, y_label, traces. Stan modelu jest lokalny; ponowne wywołanie resetuje RNG i stan. Zależność od czasu i adaptacji jest ilustracyjna. Nie stanowi miary człowieka. Wyniki nie wymagają Pythona do odczytu. Zmiany niezgodne wymagają migracji.
