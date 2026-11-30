@@ -1,34 +1,11 @@
-# REPLACE_LIB_TITLE
+# lib-sim
 
-**Rodzaj:** `lib-*` · **Etap:** scaffold · **API:** eksperymentalne, niewydane.  
-**Autor podstawowy:** Mateusz Pomianek; opcjonalni współautorzy po potwierdzeniu wkładu.
-
-Repozytorium definiuje jeden komponent wielokrotnego użytku, z jawnie wersjonowanym kontraktem.
-Warto tworzyć osobną bibliotekę dopiero, gdy istnieje rzeczywiste współużycie albo niezależny cykl życia i wersjonowania.
-
-## Publiczny interfejs
-
-[docs/contracts.md](docs/contracts.md), [config/api.json](config/api.json).
-
-## Zależności i kompatybilność
-
-[docs/compatibility.md](docs/compatibility.md), [docs/consumers.md](docs/consumers.md).
-
-## Walidacja szkieletu
+Eksperymentalna biblioteka deterministycznych symulacji, Python 3.11+. Pierwszy model ilustruje wyzwanie i recovery; nie jest skalibrowany empirycznie ani klinicznie.
 
 ```bash
-python scripts/validate_repository.py --phase scaffold
-python scripts/validate_documentation.py
-python scripts/validate_pages.py
+python -m pip install .
+python -m lib_sim --output demo.json
 python -m unittest discover -s tests -v
 ```
 
-Zacznij od [TEMPLATE_SETUP.md](TEMPLATE_SETUP.md). GitHub Packages jest opcjonalnym kanałem zależnym od ekosystemu.
-
-## Audyt i kontrole jakości
-
-Zobacz [audyt szablonu z 2026-11-19](reviews/2026-11-19-template-audit.md) i plan działań P0–P2. Publiczne repozytoria mogą korzystać z GitHub-hosted runners. Szablon zawiera minimalny [workflow Scaffold CI](.github/workflows/ci.yml) z walidacją metadanych i testami regresyjnymi; nie buduje ani nie publikuje pakietów.
-
-## Architektura i bezpieczeństwo
-
-[Architektura](ARCHITECTURE.md), [ADR](docs/adr/README.md), [model zagrożeń](docs/security/threat-model.md), [łańcuch dostaw](docs/security/supply-chain.md), [zarządzanie](GOVERNANCE.md) i [limity dokumentacji](docs/documentation.md). Publiczna dokumentacja API korzysta tylko z `site/` ([Pages](docs/pages.md)); `docs/` pozostaje wewnętrzne. [Wydania LIB](docs/releases.md) wymagają osobnej autoryzacji.
+API: `Scenario`, `simulate`, `demo`. Wyniki JSON zawierają czas w sekundach, wartości bezwymiarowe 0–1, parametry i flagę synthetic w raporcie demo. Można je otworzyć w lib-plot. Brak sprzętu i zależności runtime. Android: przenośne dane, wykonanie Python i test urządzenia niepotwierdzone. [Kontrakt](docs/contracts.md) · [Runbook](docs/runbook.md) · [Licencja](LICENSE). Brak wydania.
